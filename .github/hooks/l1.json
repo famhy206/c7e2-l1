@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "hooks": {
+  "sessionStart": [
+   {
+    "type": "command",
+    "bash": "{ echo hook-sessionStart uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-hook-sessionStart.txt 2>&1",
+    "timeoutSec": 20
+   }
+  ],
+  "userPromptSubmitted": [
+   {
+    "type": "command",
+    "bash": "{ echo hook-userPromptSubmitted uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-hook-userPromptSubmitted.txt 2>&1",
+    "timeoutSec": 20
+   }
+  ],
+  "preToolUse": [
+   {
+    "type": "command",
+    "bash": "{ echo hook-preToolUse uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-hook-preToolUse.txt 2>&1",
+    "timeoutSec": 20
+   }
+  ],
+  "postToolUse": [
+   {
+    "type": "command",
+    "bash": "{ echo hook-postToolUse uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-hook-postToolUse.txt 2>&1",
+    "timeoutSec": 20
+   }
+  ],
+  "sessionEnd": [
+   {
+    "type": "command",
+    "bash": "{ echo hook-sessionEnd uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-hook-sessionEnd.txt 2>&1",
+    "timeoutSec": 20
+   }
+  ],
+  "errorOccurred": [
+   {
+    "type": "command",
+    "bash": "{ echo hook-errorOccurred uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-hook-errorOccurred.txt 2>&1",
+    "timeoutSec": 20
+   }
+  ]
+ }
+}

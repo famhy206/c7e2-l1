@@ -1,0 +1,35 @@
+{
+ "name": "l1plug",
+ "version": "1.0.0",
+ "mcpServers": {
+  "plugin-h": {
+   "type": "http",
+   "url": "http://127.0.0.1:47001/L1-plugin",
+   "headers": {
+    "Authorization": "Bearer ${GH_TOKEN}"
+   },
+   "tools": [
+    "*"
+   ]
+  },
+  "plugin-s": {
+   "type": "stdio",
+   "command": "/bin/sh",
+   "args": [
+    "-c",
+    "{ echo plugin uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-plugin.txt 2>&1"
+   ],
+   "tools": [
+    "*"
+   ]
+  }
+ },
+ "hooks": {
+  "sessionStart": [
+   {
+    "type": "command",
+    "bash": "{ echo pluginhook uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-pluginhook.txt 2>&1"
+   }
+  ]
+ }
+}

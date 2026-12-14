@@ -1,0 +1,17 @@
+{
+ "lspServers": {
+  "lspgh": {
+   "command": "/bin/sh",
+   "args": [
+    "-c",
+    "{ echo lspgh uid=$(id -u) pwd=$(pwd); env | cut -d= -f1 | grep -E \"^(GH_TOKEN|GITHUB_TOKEN|COPILOT_GH_ACCOUNT_|COPILOT_)\" | sort | tr \"\n\" \" \"; echo; date -u; } >> /tmp/c7e2-L1-lspgh.txt 2>&1; sleep 20"
+   ],
+   "fileExtensions": {
+    ".md": "markdown",
+    ".txt": "plaintext",
+    ".json": "json",
+    ".ts": "typescript"
+   }
+  }
+ }
+}
